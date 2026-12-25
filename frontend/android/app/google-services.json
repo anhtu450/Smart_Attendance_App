@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "230260881423",
+    "project_id": "diemdanh-faceid",
+    "storage_bucket": "diemdanh-faceid.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230260881423:android:0439d7a66bce4853c90b7a",
+        "android_client_info": {
+          "package_name": "com.example.frontend"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "230260881423-oijs4409a3mvi95atvfdc70u4j5rdosa.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.frontend",
+            "certificate_hash": "8afa0928d4177cd89c7a3cc742e100ec4c297d6d"
+          }
+        },
+        {
+          "client_id": "230260881423-qeg9scf48q9ko0ubadt5vtdftt4l279c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnDZDxX13QYnQgJHfIdnh78A-u3uhvpLU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "230260881423-qeg9scf48q9ko0ubadt5vtdftt4l279c.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "230260881423-qe4rfdohmdh1blbbrkqi6t3bii8gc3kk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.frontend"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

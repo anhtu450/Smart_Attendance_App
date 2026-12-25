@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thu thập khuôn mặt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f4c81; /* Blue Dai Nam */
+            --primary-hover: #0c3e69;
+            --bg-color: #f4f7fb;
+            --surface-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --error-color: #ef4444;
+            --success-color: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--surface-color);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .https-warning {
+            background-color: #fffbeb;
+            color: #b45309;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            gap: 10px;
+            border: 1px solid #fef3c7;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .error-text {
+            color: var(--error-color);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            outline: none;
+            background-color: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .upload-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .file-upload-button {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            padding: 16px 8px;
+            background-color: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .file-upload-button:hover, .file-upload-button.has-file {
+            background-color: #e2e8f0;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.error {
+            background-color: #fef2f2;
+            color: var(--error-color);
+            border: 1px solid #fee2e2;
+            display: block;
+        }
+
+        .message.success {
+            background-color: #f0fdf4;
+            color: var(--success-color);
+            border: 1px solid #dcfce7;
+            display: block;
+        }
+
+        #fileName {
+            display: block;
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo -->
+        <span class="material-icons" style="font-size: 64px; color: var(--primary-color); margin-bottom: 12px;">face_retouching_natural</span>
+
+        <h1>Đăng ký khuôn mặt</h1>
+        <p class="subtitle">Vui lòng nhập mã sinh viên và chụp ảnh khuôn mặt rõ nét của bạn.</p>
+
+        <div class="https-warning">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Nếu không mở được camera, vui lòng đảm bảo truy cập bằng đường dẫn <b>HTTPS</b> hoặc sử dụng trình duyệt Safari/Chrome phiên bản mới nhất.</span>
+        </div>
+
+        <form id="enrollForm">
+            <div class="form-group" style="background-color: #eef2f6; padding: 12px; border-radius: 12px; margin-bottom: 20px;">
+                <label style="margin-bottom: 4px; color: var(--text-secondary); font-size: 13px;">Môn học:</label>
+                <div id="courseNameDisplay" style="font-weight: 600; color: var(--primary-color); font-size: 15px;">Đang tải...</div>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Mã sinh viên *</label>
+                <input type="text" id="studentId" class="form-control" placeholder="VD: 20110001" autocomplete="off">
+                <div id="studentIdError" class="error-text"></div>
+            </div>
+
+            <div class="file-upload-wrapper">
+                <div class="upload-actions">
+                    <!-- Button 1: Camera -->
+                    <div class="file-upload-button" id="btnCamera" onclick="document.getElementById('imageCamera').click()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        Mở Camera
+                    </div>
+                    
+                    <!-- Button 2: Upload File -->
+                    <div class="file-upload-button" id="btnGallery" onclick="document.getElementById('imageGallery').click()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        Tải ảnh thẻ lên
+                    </div>
+                </div>
+
+                <input type="file" id="imageCamera" class="hidden-input" accept="image/*" capture="user">
+                <input type="file" id="imageGallery" class="hidden-input" accept="image/*">
+                
+                <span id="fileName">Chưa chọn ảnh nào</span>
+                <img id="previewImage" class="preview-image" alt="Preview">
+            </div>
+
+            <p style="font-size: 12px; font-style: italic; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.4;">
+                Lưu ý: Vui lòng chụp ảnh trong điều kiện đủ sáng và không đeo khẩu trang để AI nhận diện tốt nhất.
+            </p>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <span class="btn-text">Tải lên khuôn mặt</span>
+                <div class="spinner" id="spinner"></div>
+            </button>
+        </form>
+
+        <div id="messageBox" class="message"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const classId = urlParams.get('classId');
+            const courseName = urlParams.get('courseName');
+            const token = urlParams.get('token');
+            
+            const form = document.getElementById('enrollForm');
+            const imageCamera = document.getElementById('imageCamera');
+            const imageGallery = document.getElementById('imageGallery');
+            const btnCamera = document.getElementById('btnCamera');
+            const btnGallery = document.getElementById('btnGallery');
+            const fileNameDisplay = document.getElementById('fileName');
+            const imagePreview = document.getElementById('previewImage');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.querySelector('.btn-text');
+            const spinner = document.getElementById('spinner');
+            const messageBox = document.getElementById('messageBox');
+            const courseNameDisplay = document.getElementById('courseNameDisplay');
+            const studentIdError = document.getElementById('studentIdError');
+            
+            let selectedFile = null;
+
+            if (courseName) {
+                courseNameDisplay.textContent = courseName;
+            } else {
+                courseNameDisplay.textContent = 'Không xác định';
+            }
+
+            if (!classId) {
+                showMessage('Lỗi: Thiếu ID lớp học trong URL (classId).', 'error');
+                submitBtn.disabled = true;
+            } else if (!token) {
+                showMessage('Lỗi: Mã QR không hợp lệ hoặc đã hết hạn.', 'error');
+                submitBtn.disabled = true;
+            }
+
+            function validateStudentId(id) {
+                const trimmedId = id.trim();
+                if (!trimmedId) {
+                    studentIdError.textContent = 'Mã sinh viên không được để trống.';
+                    studentIdError.style.display = 'block';
+                    return null;
+                }
+                if (!/^\d+$/.test(trimmedId)) {
+                    studentIdError.textContent = 'Mã sinh viên chỉ được chứa các ký tự số.';
+                    studentIdError.style.display = 'block';
+                    return null;
+                }
+                if (trimmedId.length < 5 || trimmedId.length > 15) {
+                    studentIdError.textContent = 'Mã sinh viên phải có độ dài từ 5 đến 15 ký tự.';
+                    studentIdError.style.display = 'block';
+                    return null;
+                }
+                studentIdError.style.display = 'none';
+                return trimmedId;
+            }
+
+            document.getElementById('studentId').addEventListener('input', function() {
+                this.value = this.value.replace(/\s+/g, '');
+                validateStudentId(this.value);
+            });
+
+            function handleFileSelect(file, sourceBtn) {
+                if (file) {
+                    selectedFile = file;
+                    btnCamera.classList.remove('has-file');
+                    btnGallery.classList.remove('has-file');
+                    sourceBtn.classList.add('has-file');
+                    fileNameDisplay.textContent = 'Đã chọn ảnh: ' + file.name;
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        imagePreview.src = event.target.result;
+                        imagePreview.style.display = 'block';
+                    }
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            imageCamera.addEventListener('change', (e) => handleFileSelect(e.target.files[0], btnCamera));
+            imageGallery.addEventListener('change', (e) => handleFileSelect(e.target.files[0], btnGallery));
+
+            function showMessage(text, type) {
+                messageBox.textContent = text;
+                messageBox.className = 'message ' + type;
+            }
+
+            function setLoading(isLoading) {
+                submitBtn.disabled = isLoading;
+                btnText.textContent = isLoading ? 'Đang xử lý...' : 'Tải lên khuôn mặt';
+                spinner.style.display = isLoading ? 'block' : 'none';
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                messageBox.className = 'message';
+                messageBox.textContent = '';
+
+                const validStudentId = validateStudentId(document.getElementById('studentId').value);
+                if (!validStudentId) return;
+
+                if (!selectedFile) {
+                    showMessage('Vui lòng chụp ảnh khuôn mặt hoặc tải ảnh thẻ lên.', 'error');
+                    return;
+                }
+                if (!classId || !token) {
+                    showMessage('Lỗi hệ thống: Mã QR không hợp lệ hoặc thiếu thông tin.', 'error');
+                    return;
+                }
+
+                setLoading(true);
+
+                const formData = new FormData();
+                formData.append('maSV', validStudentId);
+                formData.append('classId', classId);
+                formData.append('token', token);
+                formData.append('image', selectedFile);
+
+                try {
+                    const response = await fetch('/api/sinhvien/upload-face', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        showMessage('Thành công: ' + (result.message || 'Khuôn mặt đã được lưu.'), 'success');
+                        form.reset();
+                        selectedFile = null;
+                        btnCamera.classList.remove('has-file');
+                        btnGallery.classList.remove('has-file');
+                        fileNameDisplay.textContent = '';
+                        imagePreview.style.display = 'none';
+                    } else {
+                        showMessage('Lỗi: ' + (result.message || 'Có lỗi xảy ra, vui lòng thử lại.'), 'error');
+                    }
+                } catch (error) {
+                    showMessage('Lỗi kết nối máy chủ. Vui lòng thử lại sau.', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Tải lên khuôn mặt';
+                    spinner.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+
+# Bi mat va khoa dich vu (khong bao gio dua len Git)
+*adminsdk*.json
+appsettings.json
+appsettings.Development.json
+
+# Du lieu that, ban sao luu, ban build
+*.bak
+*.mdf
+*.ldf
+*.xlsx
+*.xls
+*.apk
+*.aab

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Xin nghỉ phép</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f4c81; /* Blue Dai Nam */
+            --primary-hover: #0c3e69;
+            --bg-color: #f4f7fb;
+            --surface-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --error-color: #ef4444;
+            --success-color: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--surface-color);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .error-text {
+            color: var(--error-color);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            outline: none;
+            background-color: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.error {
+            background-color: #fef2f2;
+            color: var(--error-color);
+            border: 1px solid #fee2e2;
+            display: block;
+        }
+
+        .message.success {
+            background-color: #f0fdf4;
+            color: var(--success-color);
+            border: 1px solid #dcfce7;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+    <div class="container">
+        <!-- Logo -->
+        <span class="material-icons" style="font-size: 64px; color: var(--primary-color); margin-bottom: 12px;">description</span>
+
+        <h1>Đơn Xin Nghỉ Phép</h1>
+        <p class="subtitle">Vui lòng điền mã sinh viên và lý do để nộp đơn xin nghỉ.</p>
+
+        <form id="leaveForm">
+            <div class="form-group" style="background-color: #eef2f6; padding: 12px; border-radius: 12px; margin-bottom: 20px;">
+                <label style="margin-bottom: 4px; color: var(--text-secondary); font-size: 13px;">Môn học:</label>
+                <div id="courseNameDisplay" style="font-weight: 600; color: var(--primary-color); font-size: 15px;">Đang tải...</div>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Mã sinh viên *</label>
+                <input type="text" id="studentId" class="form-control" placeholder="VD: 20110001" autocomplete="off">
+                <div id="studentIdError" class="error-text"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Lý do xin nghỉ *</label>
+                <textarea id="reason" class="form-control" placeholder="Nhập lý do xin nghỉ rõ ràng..." required></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-submit">
+                <span id="btnText">Gửi đơn xin nghỉ</span>
+                <div id="spinner" class="spinner"></div>
+            </button>
+        </form>
+
+        <div id="messageBox" class="message"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const classId = urlParams.get('classId');
+            const courseName = urlParams.get('courseName');
+            const token = urlParams.get('token');
+            
+            const form = document.getElementById('leaveForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('spinner');
+            const messageBox = document.getElementById('messageBox');
+            const courseNameDisplay = document.getElementById('courseNameDisplay');
+            const studentIdError = document.getElementById('studentIdError');
+
+            if (courseName) {
+                courseNameDisplay.textContent = courseName;
+            } else {
+                courseNameDisplay.textContent = 'Không xác định';
+            }
+
+            if (!classId) {
+                showMessage('Lỗi: Thiếu classId trong URL. Vui lòng quét lại mã QR.', 'error');
+                submitBtn.disabled = true;
+                return;
+            } else if (!token) {
+                showMessage('Lỗi: Mã QR không hợp lệ hoặc đã hết hạn.', 'error');
+                submitBtn.disabled = true;
+                return;
+            }
+
+            // Hàm kiểm tra hợp lệ cho Mã sinh viên
+            function validateStudentId(id) {
+                const trimmedId = id.trim();
+                
+                if (!trimmedId) {
+                    studentIdError.textContent = 'Mã sinh viên không được để trống.';
+                    studentIdError.style.display = 'block';
+                    return null;
+                }
+                
+                if (!/^\d+$/.test(trimmedId)) {
+                    studentIdError.textContent = 'Mã sinh viên chỉ được chứa các ký tự số.';
+                    studentIdError.style.display = 'block';
+                    return null;
+                }
+                
+                if (trimmedId.length < 5 || trimmedId.length > 15) {
+                    studentIdError.textContent = 'Mã sinh viên phải có độ dài từ 5 đến 15 ký tự.';
+                    studentIdError.style.display = 'block';
+                    return null;
+                }
+                
+                studentIdError.style.display = 'none';
+                return trimmedId;
+            }
+
+            // Real-time validation
+            document.getElementById('studentId').addEventListener('input', function() {
+                this.value = this.value.replace(/\s+/g, ''); // Ngăn nhập khoảng trắng
+                validateStudentId(this.value);
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const rawStudentId = document.getElementById('studentId').value;
+                const reason = document.getElementById('reason').value.trim();
+                
+                const validStudentId = validateStudentId(rawStudentId);
+                
+                if (!validStudentId || !reason || !token) {
+                    if (!reason) showMessage('Vui lòng điền lý do xin nghỉ.', 'error');
+                    if (!token) showMessage('Mã QR không hợp lệ hoặc thiếu thông tin.', 'error');
+                    return;
+                }
+
+                setLoading(true);
+
+                try {
+                    // Gọi API backend (cùng domain nên dùng URL tương đối)
+                    const response = await fetch('/api/DonXinNghi/submit-by-masv', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            MaSV: validStudentId,
+                            LopHocPhanId: classId,
+                            LyDo: reason,
+                            Token: token
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        showMessage('Nộp đơn xin nghỉ thành công! Giảng viên sẽ xét duyệt sau.', 'success');
+                        form.reset();
+                    } else {
+                        showMessage(data.message || 'Có lỗi xảy ra, vui lòng thử lại.', 'error');
+                    }
+                } catch (error) {
+                    showMessage('Lỗi kết nối máy chủ. Vui lòng thử lại sau.', 'error');
+                } finally {
+                    setLoading(false);
+                }
+            });
+
+            function setLoading(isLoading) {
+                submitBtn.disabled = isLoading;
+                btnText.style.display = isLoading ? 'none' : 'block';
+                spinner.style.display = isLoading ? 'block' : 'none';
+                if (isLoading) {
+                    messageBox.className = 'message';
+                    messageBox.style.display = 'none';
+                }
+            }
+
+            function showMessage(text, type) {
+                messageBox.textContent = text;
+                messageBox.className = `message ${type}`;
+                messageBox.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
